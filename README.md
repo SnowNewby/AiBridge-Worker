@@ -90,7 +90,7 @@ Windows :
 
 ## Связанные проекты
 
-- Браузерное расширение AI Bridge — [ссылка будет позже]
+- Браузерное расширение AI Bridge — [AI Bridge Extension](https://github.com/SnowNewby/AIBridge-Extension)
 
 ## В планах
 
