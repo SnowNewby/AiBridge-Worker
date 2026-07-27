@@ -52,6 +52,9 @@ AI Bridge Worker связывает удалённый клиент с Codex, з
 Понадобятся Linux x64, Docker Compose, установленный и авторизованный Codex CLI,
 а также OAuth-приложение для используемого транспорта.
 
+Для настройки Codex-cli используйте официальный репозиторий OpenAI:
+https://github.com/openai/codex
+
 ### Docker Compose
 
 Проверьте пути и переменные окружения в `compose.yaml`, затем выполните:
