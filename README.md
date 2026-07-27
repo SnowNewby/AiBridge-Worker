@@ -49,15 +49,19 @@ AI Bridge Worker связывает удалённый клиент с Codex, з
 
 ## Быстрый запуск
 
-Понадобятся Linux x64, Docker Compose, установленный и авторизованный Codex CLI,
+Понадобятся Linux x64/Windows x64, Docker Compose, установленный и авторизованный Codex CLI,
 а также OAuth-приложение для используемого транспорта.
+
+Поддерживается как запуск через исполняемы файл, так и развертывание в контейнере.
 
 Для настройки Codex-cli используйте официальный репозиторий OpenAI:
 https://github.com/openai/codex
 
 ### Docker Compose
 
-Проверьте пути и переменные окружения в `compose.yaml`, затем выполните:
+Поменяйте пути и переменные окружения в `compose.yaml`, Dockerfile и если надо, 
+так же можете настроить docker-broker для безопасного получения codex доступа к хостовой машине
+а уже затем выполните:
 
 ```bash
 docker compose up -d --build
@@ -74,11 +78,12 @@ docker compose logs -f --tail=100 ai-bridge-worker
 
 Файл `appsettings.json` должен находиться рядом с Worker:
 
+Linux :
 ```bash
-cd release/linux-x64
-chmod +x AI-Bridge-Worker
 ./AI-Bridge-Worker
 ```
+Windows :
+Достаточно просто запустить AI-Bridge-Worker.exe
 
 При первом запуске приложение попросит ввода ключа авторизации в терминале, 
 которые вы получите при правильном вводе id и secret.
