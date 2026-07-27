@@ -5,7 +5,9 @@ using AiBridge.Worker.Storage;
 
 namespace AiBridge.Worker.Services;
 
-/// <summary>Скачивает вложения и создаёт безопасное текстовое представление для модели.</summary>
+/// <summary>
+/// Скачивает вложения и создаёт безопасное текстовое представление для модели.
+/// </summary>
 public sealed class AttachmentResolver(YandexDiskClient disk, int maxTextBytes)
 {
     private static readonly HashSet<string> TextExtensions = new(StringComparer.OrdinalIgnoreCase)
@@ -16,7 +18,9 @@ public sealed class AttachmentResolver(YandexDiskClient disk, int maxTextBytes)
         ".sh", ".ps1", ".toml", ".ini", ".log"
     };
 
-    /// <summary>Возвращает bytes каждого файла и UTF-8 text только для распознанных текстовых типов в пределах лимита.</summary>
+    /// <summary>
+    /// Возвращает bytes каждого файла и UTF-8 text только для распознанных текстовых типов в пределах лимита.
+    /// </summary>
     public async Task<IReadOnlyList<ResolvedAttachment>> ResolveAsync(
         IReadOnlyList<BridgeAttachment> attachments,
         CancellationToken cancellationToken)
@@ -42,7 +46,9 @@ public sealed class AttachmentResolver(YandexDiskClient disk, int maxTextBytes)
         return result;
     }
 
-    /// <summary>Определяет текст по MIME type либо белому списку расширений.</summary>
+    /// <summary>
+    /// Определяет текст по MIME type либо белому списку расширений.
+    /// </summary>
     private static bool IsText(BridgeAttachment item) =>
         item.Type.StartsWith("text/", StringComparison.OrdinalIgnoreCase) ||
         item.Type.Contains("json", StringComparison.OrdinalIgnoreCase) ||

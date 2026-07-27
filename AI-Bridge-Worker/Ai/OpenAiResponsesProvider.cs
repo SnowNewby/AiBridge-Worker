@@ -6,7 +6,9 @@ using AiBridge.Worker.Models;
 
 namespace AiBridge.Worker.Ai;
 
-/// <summary>Провайдер прямого OpenAI Responses API.</summary>
+/// <summary>
+/// Провайдер прямого OpenAI Responses API.
+/// </summary>
 public sealed class OpenAiResponsesProvider(
     HttpClient http,
     string apiKey,
@@ -14,7 +16,9 @@ public sealed class OpenAiResponsesProvider(
 {
     public string Name => "openai-responses";
 
-    /// <summary>Отправляет нормализованный запрос и извлекает текст и token usage.</summary>
+    /// <summary>
+    /// Отправляет нормализованный запрос и извлекает текст и token usage.
+    /// </summary>
     public async Task<AiResult> CompleteAsync(AiRequest request, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(apiKey))

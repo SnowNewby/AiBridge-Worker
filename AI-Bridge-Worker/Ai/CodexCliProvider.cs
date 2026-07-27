@@ -5,7 +5,9 @@ using AiBridge.Worker.Models;
 
 namespace AiBridge.Worker.Ai;
 
-/// <summary>Выполняет normal-запрос отдельным процессом codex exec.</summary>
+/// <summary>
+/// Выполняет normal-запрос отдельным процессом codex exec.
+/// </summary>
 public sealed class CodexCliProvider : IAiProvider
 {
     private readonly CodexCliOptions _options;
@@ -17,7 +19,9 @@ public sealed class CodexCliProvider : IAiProvider
 
     public string Name => "codex-cli";
 
-    /// <summary>Готовит run directory, запускает Codex, читает stdout/stderr и применяет timeout.</summary>
+    /// <summary>
+    /// Готовит run directory, запускает Codex, читает stdout/stderr и применяет timeout.
+    /// </summary>
     public async Task<AiResult> CompleteAsync(AiRequest request, CancellationToken cancellationToken)
     {
         var execution = PrepareExecutionDirectory(request);
@@ -92,7 +96,9 @@ public sealed class CodexCliProvider : IAiProvider
         };
     }
 
-    /// <summary>Создаёт процесс с перенаправленными потоками и без shell.</summary>
+    /// <summary>
+    /// Создаёт процесс с перенаправленными потоками и без shell.
+    /// </summary>
     private Process CreateProcess(string workingDirectory, string resultPath, string model)
     {
         var executable = ResolveExecutable(_options.ExecutablePath);
@@ -132,7 +138,9 @@ public sealed class CodexCliProvider : IAiProvider
         return new Process { StartInfo = startInfo, EnableRaisingEvents = true };
     }
 
-    /// <summary>Формирует явные аргументы sandbox, model, output и режима сессии.</summary>
+    /// <summary>
+    /// Формирует явные аргументы sandbox, model, output и режима сессии.
+    /// </summary>
     private List<string> BuildArguments(string resultPath, string model)
     {
         var arguments = new List<string>
@@ -153,13 +161,14 @@ public sealed class CodexCliProvider : IAiProvider
             arguments.Add("--model");
             arguments.Add(model);
         }
-
-        // '-' заставляет Codex прочитать промпт из stdin. Это безопаснее длинного аргумента командной строки.
+        
         arguments.Add("-");
         return arguments;
     }
 
-    /// <summary>Создаёт безопасные пути prompt, result, logs и копии вложений.</summary>
+    /// <summary>
+    /// Создаёт безопасные пути prompt, result, logs и копии вложений.
+    /// </summary>
     private ExecutionPaths PrepareExecutionDirectory(AiRequest request)
     {
         var root = Path.GetFullPath(Environment.ExpandEnvironmentVariables(_options.WorkspaceRoot));
@@ -270,7 +279,9 @@ public sealed class CodexCliProvider : IAiProvider
     private static string QuoteForCmd(string value) =>
         "\"" + value.Replace("\"", "\\\"") + "\"";
 
-    /// <summary>Проверяет запрошенную модель по белому списку Worker.</summary>
+    /// <summary>
+    /// Проверяет запрошенную модель по белому списку Worker.
+    /// </summary>
     private string ResolveModel(string requested)
     {
         var model = string.IsNullOrWhiteSpace(requested) ? _options.Model.Trim() : requested.Trim();
@@ -319,7 +330,7 @@ public sealed class CodexCliProvider : IAiProvider
         }
         catch
         {
-            // Лучшее усилие при таймауте.
+
         }
     }
 
@@ -331,7 +342,7 @@ public sealed class CodexCliProvider : IAiProvider
         }
         catch
         {
-            // Логи полезнее успешной очистки.
+            
         }
     }
 

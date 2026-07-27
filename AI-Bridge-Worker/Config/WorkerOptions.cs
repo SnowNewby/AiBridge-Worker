@@ -3,14 +3,18 @@ using System.Text.Json.Serialization;
 
 namespace AiBridge.Worker.Config;
 
-/// <summary>Корневая модель appsettings.json.</summary>
+/// <summary>
+/// Корневая модель appsettings.json.
+/// </summary>
 public sealed class AppOptions
 {
     public WorkerOptions Worker { get; init; } = new();
     public YandexOAuthOptions YandexOAuth { get; init; } = new();
     public AiOptions AI { get; init; } = new();
 
-    /// <summary>Асинхронно загружает и проверяет наличие файла конфигурации.</summary>
+    /// <summary>
+    /// Асинхронно загружает и проверяет наличие файла конфигурации.
+    /// </summary>
     public static async Task<AppOptions> LoadAsync(string path, CancellationToken cancellationToken = default)
     {
         if (!File.Exists(path))
@@ -22,14 +26,18 @@ public sealed class AppOptions
     }
 }
 
-/// <summary>Параметры OAuth-приложения для доступа к API Яндекс.Диска.</summary>
+/// <summary>
+/// Параметры OAuth-приложения для доступа к API Яндекс.Диска.
+/// </summary>
 public sealed class YandexOAuthOptions
 {
     public string ClientId { get; init; } = "";
     public string ClientSecret { get; init; } = "";
 }
 
-/// <summary>Настройки polling, каталогов и ограничений транспортного слоя.</summary>
+/// <summary>
+/// Настройки polling, каталогов и ограничений транспортного слоя.
+/// </summary>
 public sealed class WorkerOptions
 {
     public int PollIntervalMs { get; init; } = 1000;
@@ -39,18 +47,22 @@ public sealed class WorkerOptions
     public string RootPath { get; init; } = "/AI-Bridge";
 }
 
-/// <summary>Маршрутизация, системный prompt и настройки AI backend.</summary>
+/// <summary>
+/// Маршрутизация, системный prompt и настройки AI backend.
+/// </summary>
 public sealed class AiOptions
 {
     public string Provider { get; init; } = "openai-responses";
     public string Model { get; init; } = "gpt-5-mini";
-    public string SystemPrompt { get; init; } = "Ты полезный ассистент.";
+    public string SystemPrompt { get; init; } = "";
     public OpenAiOptions OpenAI { get; init; } = new();
     public OpenAiCompatibleOptions OpenAICompatible { get; init; } = new();
     public CodexCliOptions CodexCLI { get; init; } = new();
 }
 
-/// <summary>Параметры прямого OpenAI Responses API.</summary>
+/// <summary>
+/// Параметры прямого OpenAI Responses API.
+/// </summary>
 public sealed class OpenAiOptions
 {
     public string BaseUrl { get; init; } = "https://api.openai.com/v1";
@@ -58,7 +70,9 @@ public sealed class OpenAiOptions
     public bool StoreResponses { get; init; }
 }
 
-/// <summary>Параметры Chat Completions-совместимого API.</summary>
+/// <summary>
+/// Параметры Chat Completions-совместимого API.
+/// </summary>
 public sealed class OpenAiCompatibleOptions
 {
     public string BaseUrl { get; init; } = "https://api.deepseek.com/v1";
@@ -66,7 +80,9 @@ public sealed class OpenAiCompatibleOptions
     public string Model { get; init; } = "deepseek-chat";
 }
 
-/// <summary>Настройки codex exec, app-server, моделей, sandbox и таймаутов.</summary>
+/// <summary>
+/// Настройки codex exec, app-server, моделей, sandbox и таймаутов.
+/// </summary>
 public sealed class CodexCliOptions
 {
     public string ExecutablePath { get; init; } = "codex";
@@ -87,7 +103,9 @@ public sealed class CodexCliOptions
     public List<string> AvailableModels { get; init; } = [];
 }
 
-/// <summary>Единые правила JSON для локальных и облачных файлов.</summary>
+/// <summary>
+/// Единые правила JSON для локальных и облачных файлов.
+/// </summary>
 public static class JsonDefaults
 {
     public static readonly JsonSerializerOptions Options = new()

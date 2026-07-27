@@ -2,7 +2,9 @@ using System.Text.Json;
 
 namespace AiBridge.Worker.Config;
 
-/// <summary>Локальные OAuth-токены и API keys, которые нельзя передавать расширению.</summary>
+/// <summary>
+/// Локальные OAuth-токены и API keys.
+/// </summary>
 public sealed record LocalState
 {
     public string? YandexAccessToken { get; init; }
@@ -12,7 +14,9 @@ public sealed record LocalState
     public string? CompatibleApiKey { get; init; }
 }
 
-/// <summary>Сохраняет секретное состояние в пользовательском каталоге конфигурации.</summary>
+/// <summary>
+/// Сохраняет секретное состояние в пользовательском каталоге конфигурации.
+/// </summary>
 public sealed class LocalStateStore
 {
     public string DirectoryPath { get; }
@@ -26,7 +30,9 @@ public sealed class LocalStateStore
         FilePath = Path.Combine(DirectoryPath, "worker-state.json");
     }
 
-    /// <summary>Читает состояние либо возвращает пустой объект при первом запуске.</summary>
+    /// <summary>
+    /// Читает состояние либо возвращает пустой объект при первом запуске.
+    /// </summary>
     public async Task<LocalState> LoadAsync(CancellationToken cancellationToken = default)
     {
         if (!File.Exists(FilePath)) return new LocalState();
@@ -35,7 +41,9 @@ public sealed class LocalStateStore
                ?? new LocalState();
     }
 
-    /// <summary>Сохраняет JSON и по возможности ограничивает Unix-права владельцем.</summary>
+    /// <summary>
+    /// Сохраняет JSON и по возможности ограничивает Unix-права владельцем.
+    /// </summary>
     public async Task SaveAsync(LocalState state, CancellationToken cancellationToken = default)
     {
         Directory.CreateDirectory(DirectoryPath);
@@ -53,7 +61,6 @@ public sealed class LocalStateStore
         }
         catch
         {
-            // Не критично: файловая система может не поддерживать Unix-права.
         }
     }
 }

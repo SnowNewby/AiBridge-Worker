@@ -4,13 +4,17 @@ using AiBridge.Worker.Storage;
 
 namespace AiBridge.Worker.Services;
 
-/// <summary>Хранит ограниченный модельный контекст чатов в JSON-файлах на Яндекс.Диске.</summary>
+/// <summary>
+/// Хранит ограниченный модельный контекст чатов в JSON-файлах на Яндекс.Диске.
+/// </summary>
 public sealed class ConversationStore(
     YandexDiskClient disk,
     string conversationsPath,
     int maxMessages)
 {
-    /// <summary>Загружает контекст либо создаёт пустой для нового conversationId.</summary>
+    /// <summary>
+    /// Загружает контекст либо создаёт пустой для нового conversationId.
+    /// </summary>
     public async Task<ConversationState> LoadAsync(string conversationId, CancellationToken cancellationToken)
     {
         var path = GetPath(conversationId);
@@ -19,7 +23,9 @@ public sealed class ConversationStore(
         return await disk.DownloadJsonAsync<ConversationState>(path, cancellationToken);
     }
 
-    /// <summary>Добавляет пару user/assistant, обновляет метаданные и обрезает старые сообщения.</summary>
+    /// <summary>
+    /// Добавляет пару user/assistant, обновляет метаданные и обрезает старые сообщения.
+    /// </summary>
     public async Task SaveExchangeAsync(
         ConversationState state,
         string userText,

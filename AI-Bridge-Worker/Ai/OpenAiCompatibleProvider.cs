@@ -16,7 +16,9 @@ public sealed class OpenAiCompatibleProvider(
 {
     public string Name => "openai-compatible";
 
-    /// <summary>Отправляет историю и prompt, затем нормализует content и usage.</summary>
+    /// <summary>
+    /// Отправляет историю и prompt, затем нормализует content и usage.
+    /// </summary>
     public async Task<AiResult> CompleteAsync(AiRequest request, CancellationToken cancellationToken)
     {
         var messages = new List<object>

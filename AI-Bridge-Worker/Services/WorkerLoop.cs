@@ -5,8 +5,12 @@ using AiBridge.Worker.Storage;
 
 namespace AiBridge.Worker.Services;
 
-/// <summary>Основной цикл доставки: захватывает requests на Яндекс.Диске, вызывает AI и публикует responses.</summary>
-/// <remarks>Перемещение request в processing используется как распределённая блокировка между экземплярами Worker.</remarks>
+/// <summary>
+/// Основной цикл доставки: захватывает requests на Яндекс.Диске, вызывает AI и публикует responses.
+/// </summary>
+/// <remarks>
+/// Перемещение request в processing используется как распределённая блокировка между экземплярами Worker.
+/// </remarks>
 public sealed class WorkerLoop(
     AppOptions options,
     YandexDiskClient disk,
@@ -22,7 +26,9 @@ public sealed class WorkerLoop(
     private string Attachments => $"{_root}/attachments";
     private string Sessions => $"{_root}/sessions";
 
-    /// <summary>Создаёт структуру каталогов и опрашивает очередь до отмены процесса.</summary>
+    /// <summary>
+    /// Создаёт структуру каталогов и опрашивает очередь до отмены процесса.
+    /// </summary>
     public async Task RunAsync(CancellationToken cancellationToken)
     {
         await EnsureStructureAsync(cancellationToken);
@@ -165,7 +171,9 @@ public sealed class WorkerLoop(
         throw new TimeoutException($"Перемещённый файл не появился: {path}");
     }
 
-    /// <summary>Гарантирует наличие всех каталогов протокола перед началом polling.</summary>
+    /// <summary>
+    /// Гарантирует наличие всех каталогов протокола перед началом polling.
+    /// </summary>
     private async Task EnsureStructureAsync(CancellationToken cancellationToken)
     {
         foreach (var path in new[]
@@ -177,7 +185,9 @@ public sealed class WorkerLoop(
         }
     }
 
-    /// <summary>Отбрасывает несовместимый, безымянный или пустой транспортный request.</summary>
+    /// <summary>
+    /// Отбрасывает несовместимый, безымянный или пустой транспортный request.
+    /// </summary>
     private static void ValidateRequest(BridgeRequest request)
     {
         if (request.Version != 1)

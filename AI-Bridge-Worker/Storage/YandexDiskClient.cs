@@ -5,7 +5,9 @@ using AiBridge.Worker.Config;
 
 namespace AiBridge.Worker.Storage;
 
-/// <summary>Нормализованное описание файла или каталога из листинга Яндекс.Диска.</summary>
+/// <summary>
+/// Нормализованное описание файла или каталога из листинга Яндекс.Диска.
+/// </summary>
 public sealed record DiskResource(string Name, string Path, string Type, long Size);
 
 /// <summary>Низкоуровневая авторизованная обёртка REST API Яндекс.Диска.</summary>
@@ -13,7 +15,9 @@ public sealed class YandexDiskClient(HttpClient http, string accessToken)
 {
     private const string ApiBase = "https://cloud-api.yandex.net/v1/disk";
 
-    /// <summary>Создаёт каталог, считая уже существующий успешным результатом.</summary>
+    /// <summary>
+    /// Создаёт каталог, считая уже существующий успешным результатом.
+    /// </summary>
     public async Task EnsureDirectoryAsync(string path, CancellationToken cancellationToken)
     {
         if (await ExistsAsync(path, cancellationToken)) return;
@@ -23,7 +27,9 @@ public sealed class YandexDiskClient(HttpClient http, string accessToken)
             throw await BuildErrorAsync("создание папки", response, cancellationToken);
     }
 
-    /// <summary>Проверяет существование ресурса без скачивания содержимого.</summary>
+    /// <summary>
+    /// Проверяет существование ресурса без скачивания содержимого.
+    /// </summary>
     public async Task<bool> ExistsAsync(string path, CancellationToken cancellationToken)
     {
         using var request = CreateRequest(HttpMethod.Get,
@@ -64,7 +70,9 @@ public sealed class YandexDiskClient(HttpClient http, string accessToken)
         return result;
     }
 
-    /// <summary>Получает download URL и скачивает содержимое файла.</summary>
+    /// <summary>
+    /// Получает download URL и скачивает содержимое файла.
+    /// </summary>
     public async Task<byte[]> DownloadBytesAsync(string path, CancellationToken cancellationToken)
     {
         var href = await GetLinkAsync("download", path, cancellationToken);
@@ -74,7 +82,9 @@ public sealed class YandexDiskClient(HttpClient http, string accessToken)
         return await response.Content.ReadAsByteArrayAsync(cancellationToken);
     }
 
-    /// <summary>Скачивает и десериализует JSON общими настройками протокола.</summary>
+    /// <summary>
+    /// Скачивает и десериализует JSON общими настройками протокола.
+    /// </summary>
     public async Task<T> DownloadJsonAsync<T>(string path, CancellationToken cancellationToken)
     {
         var bytes = await DownloadBytesAsync(path, cancellationToken);
@@ -82,7 +92,9 @@ public sealed class YandexDiskClient(HttpClient http, string accessToken)
                ?? throw new InvalidOperationException($"Файл {path} содержит некорректный JSON.");
     }
 
-    /// <summary>Сериализует JSON, получает upload URL и заменяет целевой файл.</summary>
+    /// <summary>
+    /// Сериализует JSON, получает upload URL и заменяет целевой файл.
+    /// </summary>
     public async Task UploadJsonAsync<T>(string path, T value, CancellationToken cancellationToken)
     {
         var bytes = JsonSerializer.SerializeToUtf8Bytes(value, JsonDefaults.Options);
@@ -122,7 +134,9 @@ public sealed class YandexDiskClient(HttpClient http, string accessToken)
         return true;
     }
 
-    /// <summary>Удаляет ресурс; отсутствие файла не считается ошибкой.</summary>
+    /// <summary>
+    /// Удаляет ресурс; отсутствие файла не считается ошибкой.
+    /// </summary>
     public async Task DeleteAsync(string path, CancellationToken cancellationToken)
     {
         using var request = CreateRequest(HttpMethod.Delete,

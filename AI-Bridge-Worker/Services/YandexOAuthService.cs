@@ -6,12 +6,16 @@ using AiBridge.Worker.Config;
 
 namespace AiBridge.Worker.Services;
 
-/// <summary>Получает, обновляет и сохраняет OAuth-токены Яндекс.Диска.</summary>
+/// <summary>
+/// Получает, обновляет и сохраняет OAuth-токены Яндекс.Диска.
+/// </summary>
 public sealed class YandexOAuthService(HttpClient http, LocalStateStore stateStore)
 {
     private const string RedirectUri = "https://oauth.yandex.ru/verification_code";
 
-    /// <summary>Возвращает состояние с действующим access token, используя refresh или первичный OAuth flow.</summary>
+    /// <summary>
+    /// Возвращает состояние с действующим access token, используя refresh или первичный OAuth flow.
+    /// </summary>
     public async Task<LocalState> EnsureAuthorizedAsync(LocalState state, CancellationToken cancellationToken)
     {
         ValidateAppSecrets();
@@ -37,7 +41,9 @@ public sealed class YandexOAuthService(HttpClient http, LocalStateStore stateSto
         return await AuthorizeWithCodeAsync(state, cancellationToken);
     }
 
-    /// <summary>Обменивает verification code пользователя на access/refresh token.</summary>
+    /// <summary>
+    /// Обменивает verification code пользователя на access/refresh token.
+    /// </summary>
     private async Task<LocalState> AuthorizeWithCodeAsync(LocalState current, CancellationToken cancellationToken)
     {
         var authUrl = new Uri(
@@ -85,7 +91,9 @@ public sealed class YandexOAuthService(HttpClient http, LocalStateStore stateSto
         return state;
     }
 
-    /// <summary>Обновляет истёкший access token без участия пользователя.</summary>
+    /// <summary>
+    /// Обновляет истёкший access token без участия пользователя.
+    /// </summary>
     private async Task<LocalState> RefreshAsync(LocalState state, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, "https://oauth.yandex.ru/token");
@@ -138,7 +146,7 @@ public sealed class YandexOAuthService(HttpClient http, LocalStateStore stateSto
         }
     }
 
-    // Открытие браузера является удобством: OAuth URL всегда печатается и может быть открыт вручную.
+    // Открывыет браузер с OAuth URL и всегда печатает url и может быть открыт вручную.
     private static void TryOpenBrowser(string url)
     {
         try

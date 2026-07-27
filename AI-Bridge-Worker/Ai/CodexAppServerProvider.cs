@@ -199,7 +199,7 @@ public sealed class CodexAppServerProvider : IAiProvider, IAsyncDisposable
     // построчный stdio-протокол App Server.
     private async Task WriteAsync(object payload, CancellationToken cancellationToken)
     {
-        var line = JsonSerializer.Serialize(payload); // JSON-RPC stdio: строго один компактный объект на строку.
+        var line = JsonSerializer.Serialize(payload);
         await _writeLock.WaitAsync(cancellationToken);
         try
         {

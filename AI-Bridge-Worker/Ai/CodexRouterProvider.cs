@@ -4,7 +4,9 @@ using AiBridge.Worker.Storage;
 
 namespace AiBridge.Worker.Ai;
 
-/// <summary>Выбирает обычный codex exec или интерактивный app-server по AgentMode запроса.</summary>
+/// <summary>
+/// Выбирает обычный codex exec или интерактивный app-server по AgentMode запроса.
+/// </summary>
 public sealed class CodexRouterProvider : IAiProvider, IAsyncDisposable
 {
     private readonly CodexCliProvider _normal;
@@ -20,7 +22,9 @@ public sealed class CodexRouterProvider : IAiProvider, IAsyncDisposable
 
     public string Name => "codex-router (normal + agent)";
 
-    /// <summary>Маршрутизирует normal в CLI, agent в App Server и проверяет флаг Interactive.</summary>
+    /// <summary>
+    /// Маршрутизирует normal в CLI, agent в App Server и проверяет флаг Interactive.
+    /// </summary>
     public Task<AiResult> CompleteAsync(AiRequest request, CancellationToken cancellationToken)
     {
         var useAgent = request.AgentMode.Equals("agent", StringComparison.OrdinalIgnoreCase);
@@ -31,6 +35,8 @@ public sealed class CodexRouterProvider : IAiProvider, IAsyncDisposable
             : _normal.CompleteAsync(request, cancellationToken);
     }
 
-    /// <summary>Освобождает долгоживущий App Server и его синхронизацию.</summary>
+    /// <summary>
+    /// Освобождает долгоживущий App Server и его синхронизацию.
+    /// </summary>
     public ValueTask DisposeAsync() => _agent.DisposeAsync();
 }
