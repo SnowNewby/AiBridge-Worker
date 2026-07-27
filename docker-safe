@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BROKER="${DOCKER_BROKER_URL:-http://127.0.0.1:8765}"
+ACTION="${1:-}"
+CONTAINER="${2:-}"
+
+case "$ACTION" in
+  list)
+    exec curl --fail --silent --show-error "$BROKER/containers"
+    ;;
+  status)
+    test -n "$CONTAINER"
+    exec curl --fail --silent --show-error "$BROKER/containers/$CONTAINER/status"
+    ;;
+  logs)
+    test -n "$CONTAINER"
+    LINES="${3:-100}"
+    case "$LINES" in
+      ''|*[!0-9]*) echo "Количество строк должно быть числом" >&2; exit 2 ;;
+    esac
+    exec curl --fail --silent --show-error "$BROKER/containers/$CONTAINER/logs?tail=$LINES"
+    ;;
+  start|stop|restart)
+    test -n "$CONTAINER"
+    exec curl --fail --silent --show-error -X POST "$BROKER/containers/$CONTAINER/$ACTION"
+    ;;
+  *)
+    echo "Использование: docker-safe list|status|logs|start|stop|restart [container] [lines]" >&2
+    exit 2
+    ;;
+esac

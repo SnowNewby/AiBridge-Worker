@@ -1,0 +1,106 @@
+services:
+  ai-bridge-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-bridge-worker
+    container_name: ai-bridge-worker
+    network_mode: host
+    user: "1000:1000"
+    restart: unless-stopped
+    environment:
+      HOME: /home/snow
+      XDG_CONFIG_HOME: /home/snow/.config
+      CODEX_HOME: /home/snow/.codex
+      DOTNET_CLI_HOME: /home/snow/.dotnet
+      NUGET_PACKAGES: /home/snow/.nuget/packages
+      npm_config_cache: /home/snow/.npm
+      PATH: "/home/snow/.dotnet/tools:/usr/local/bin:/usr/bin:/bin"
+      HTTP_PROXY: "http://127.0.0.1:12334"
+      HTTPS_PROXY: "http://127.0.0.1:12334"
+      ALL_PROXY: "socks5h://127.0.0.1:12334"
+      NO_PROXY: "127.0.0.1,localhost"
+      DOCKER_BROKER_URL: "http://127.0.0.1:8765"
+    volumes:
+      - type: bind
+        source: /home/snow/.config/AI-Bridge-Worker
+        target: /home/snow/.config/AI-Bridge-Worker
+        read_only: false
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: /home/snow/ai-bridge-workspace
+        target: /home/snow/ai-bridge-workspace
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/snow/Downloads
+        target: /home/snow/Downloads
+        bind:
+          create_host_path: false
+      - type: volume
+        source: worker-codex
+        target: /home/snow/.codex
+      - type: bind
+        source: /home/snow/.codex/auth.json
+        target: /home/snow/.codex/auth.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /home/snow/.codex/packages/standalone/current/bin/codex
+        target: /usr/local/bin/codex
+        read_only: true
+        bind:
+          create_host_path: false
+      - worker-dotnet:/home/snow/.dotnet
+      - worker-nuget:/home/snow/.nuget
+      - worker-npm:/home/snow/.npm
+      - worker-cache:/home/snow/.cache
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    pids_limit: 512
+    mem_limit: 4g
+    cpus: 4.0
+    stop_grace_period: 30s
+    depends_on:
+      docker-broker:
+        condition: service_healthy
+
+  docker-broker:
+    build:
+      context: ./docker-broker
+      dockerfile: Dockerfile
+    image: ai-bridge-docker-broker
+    container_name: ai-bridge-docker-broker
+    restart: unless-stopped
+    environment:
+      ALLOWED_CONTAINERS: "portainer,ai-bridge-worker"
+      MAX_LOG_LINES: "200"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "127.0.0.1:8765:8765"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8765/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  worker-codex:
+  worker-dotnet:
+  worker-nuget:
+  worker-npm:
+  worker-cache:

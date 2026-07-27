@@ -1,0 +1,38 @@
+# .NET
+**/bin/
+**/obj/
+*.pdb
+
+# IDE
+.idea/
+**/.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Секреты
+worker-state.json
+**/worker-state.json
+auth.json
+**/auth.json
+.env
+.env.*
+secrets/
+*.secret
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.swp
+Thumbs.db
+
+# Локальные кэши
+.nuget/
+.npm/
+.dotnet/
+.cache/
+
+# Готовые сборки публикуются через GitHub Releases
+release/
+docs/
